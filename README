@@ -1,6 +1,18 @@
-Week 2 - TSP solver
 
-Run: python TSP.py
 
-Method: random restart hill climbing with 2-opt
-Result on the fixed 25-city instance: distance 434.60.
+Week 2 - Travelling Salesman Problem (PL_02)
+Run:
+    cd PL_02
+    python TSP.py
+
+Week 6 - Maze Runner (PL_06)
+Run:
+    cd PL_06
+    python maze.py
+
+
+Week 10 - Customer Segments (PL_10)
+Run (keep the data folder next to Segments.py):
+    cd PL_10
+    python Segments.py
+    python Segments.py --plot     (shows a plot of the clusters)
