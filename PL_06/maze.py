@@ -91,39 +91,46 @@ class Maze:
 # STUDENT AGENT TO IMPLEMENT - EDIT ONLY THIS FUNCTION
 # ============================================================
 def student_agent(maze, start, goal):
-    """Find a minimum-cost path from start to goal.
+    # A* search: like Dijkstra, but it searches towards the goal first
+    import heapq
 
-    Arguments:
-        maze: Maze object; the complete grid and costs are available.
-        start, goal: valid free positions, expressed as (row, col) tuples.
-
-    Return:
-        [(r0, c0), (r1, c1), ..., goal], starting at start.
-        [] if there is no path; [start] if start == goal.
-
-    Useful methods:
-        maze.neighbors(pos)
-        maze.move_cost(pos, next_pos)
-
-    TODO: Replace this deliberately incomplete right/down-only agent.
-    It ignores terrain costs and may fail even when a route exists.
-    A valid path is not necessarily a minimum-cost path.
-    Standard-library imports and helper functions may go inside this function.
-    """
     if not maze.is_free(start) or not maze.is_free(goal):
         return []
+    if start == goal:
+        return [start]
 
-    path = [start]
-    r, c = start
-    while (r, c) != goal:
-        if maze.is_free((r, c + 1)):
-            c += 1
-        elif maze.is_free((r + 1, c)):
-            r += 1
-        else:
-            return []
-        path.append((r, c))
-    return path
+    def h(cell):
+        # Manhattan distance to the goal (never more than the real cost)
+        return abs(cell[0] - goal[0]) + abs(cell[1] - goal[1])
+
+    # Each item in the queue: (cost + h, cost so far, cell, previous cell)
+    queue = [(h(start), 0, start, None)]
+    previous = {}
+
+    while queue:
+        f, cost, cell, came_from = heapq.heappop(queue)
+
+        # Already visited: we found a cheaper way before
+        if cell in previous:
+            continue
+        previous[cell] = came_from
+
+        # Goal reached: build the path back
+        if cell == goal:
+            path = []
+            while cell is not None:
+                path.append(cell)
+                cell = previous[cell]
+            path.reverse()
+            return path
+
+        # Add all neighbours with their new cost
+        for neighbor in maze.neighbors(cell):
+            if neighbor not in previous:
+                new_cost = cost + maze.move_cost(cell, neighbor)
+                heapq.heappush(queue, (new_cost + h(neighbor), new_cost, neighbor, cell))
+
+    return []
 
 
 # ============================================================
