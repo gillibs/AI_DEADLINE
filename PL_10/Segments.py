@@ -22,28 +22,39 @@ import pandas as pd
 
 
 def prepare_features(df: pd.DataFrame) -> np.ndarray:
-    """Turn the customer table into the matrix your clustering will use.
+    from sklearn.preprocessing import MinMaxScaler
 
-    df: one row per customer, all the columns described in the statement.
-    Return a 2D float array with one row per customer, in the same order.
-    Choose columns, transform them and scale them here.
-    """
-    # TODO: this starter uses every numeric column, unchanged except for scaling.
-    from sklearn.preprocessing import StandardScaler
+    # 1. Keep only the useful columns
+    #    (customer_id, signup_weekday and legacy_segment are noise)
+    X = df[["annual_spend", "visits_per_month", "avg_basket",
+            "days_since_last_visit", "online_share"]].copy()
 
-    numeric = df.select_dtypes("number")
-    return StandardScaler().fit_transform(numeric)
+    # 2. Make the skewed columns more symmetric with a log
+    for col in ["annual_spend", "visits_per_month", "avg_basket", "days_since_last_visit"]:
+        X[col] = np.log1p(X[col])
+
+    # 3. Put all columns on the same scale (between 0 and 1)
+    return MinMaxScaler().fit_transform(X)
 
 
 def cluster_customers(X: np.ndarray) -> np.ndarray:
-    """Group the customers. Return one integer label per row of X.
-
-    The number of segments is NOT given and may differ between datasets.
-    """
-    # TODO: this starter always asks for 4 clusters.
     from sklearn.cluster import KMeans
 
-    return KMeans(n_clusters=4, n_init=10, random_state=0).fit_predict(X)
+    # Elbow method: distortion for 1 to 9 clusters
+    distortions = []
+    for k in range(1, 10):
+        km = KMeans(n_clusters=k, init='random', n_init=10, random_state=42)
+        km.fit(X)
+        distortions.append(km.inertia_)
+
+    # How much the distortion drops when we add one more cluster
+    gains = [distortions[i] - distortions[i + 1] for i in range(len(distortions) - 1)]
+
+    # The elbow is where the drop before k is much bigger than the drop after k
+    best_k = max(range(2, 9), key=lambda k: gains[k - 2] / gains[k - 1])
+
+    km = KMeans(n_clusters=best_k, init='random', n_init=10, random_state=42)
+    return km.fit_predict(X)
 
 
 # ======================================================================
