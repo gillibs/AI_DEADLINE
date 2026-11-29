@@ -1,0 +1,6 @@
+Week 2 - TSP solver
+
+Run: python TSP.py
+
+Method: random restart hill climbing with 2-opt
+Result on the fixed 25-city instance: distance 434.60.
