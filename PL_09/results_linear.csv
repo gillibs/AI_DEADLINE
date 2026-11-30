@@ -1,0 +1,3 @@
+seed,model,mae_usd,valid_runs,roi_1m_pct,roi_3m_pct,roi_10m_pct,mean_roi_pct
+42,Linear regression (NumPy),46857.74,60,5.2705,3.8972,2.2369,3.8015
+7,Linear regression (NumPy),47009.56,60,1.4795,3.0162,1.8789,2.1249

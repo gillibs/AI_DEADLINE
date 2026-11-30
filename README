@@ -11,6 +11,12 @@ Run:
     python TSP.py
 --------------------------------------------------------------------
 
+Week 5 - Tic-Tac-Toe (PL_05)
+Run:
+    python PL_05/benchmark.py
+The benchmark runs the submitted agent as X and O on 3x3 and 5x5 boards.
+--------------------------------------------------------------------
+
 Week 6 - Maze Runner (PL_06)
 Run:
     cd PL_06
@@ -37,6 +43,15 @@ Alternative seed:
     python3 AI_2026_G02_55922_55921_55928_W08.py --case all --seed 42 --time-limit 1.5
 Generate a Gantt chart:
     python3 AI_2026_G02_55922_55921_55928_W08.py --case workshop6x6 --seed 7 --time-limit 1.5 --html schedule.html
+--------------------------------------------------------------------
+
+Week 9 - House Investor (PL_09)
+Install dependencies and run the local evaluation:
+    python -m pip install -r PL_09/requirements.txt
+    python PL_09/HouseAI.py --seed 42
+Compare linear regression, the submitted tree and a random forest:
+    python PL_09/benchmark.py
+Keep PL_09/data/houses_train.csv in the supplied directory.
 --------------------------------------------------------------------
 
 Week 10 - Customer Segments (PL_10)
