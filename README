@@ -1,18 +1,47 @@
+Requirements:
+    Python 3.10 or higher.
 
+Before running each weekly challenge, return to the root
+directory of the repository (AI_DEADLINE).
+--------------------------------------------------------------------
 
 Week 2 - Travelling Salesman Problem (PL_02)
 Run:
     cd PL_02
     python TSP.py
+--------------------------------------------------------------------
 
 Week 6 - Maze Runner (PL_06)
 Run:
     cd PL_06
     python maze.py
+--------------------------------------------------------------------
 
+Week 7 - University Timetabling (PL_07)
+Run:
+    cd PL_07
+    python3 UniversityCSP.py --case all
+Generate an HTML timetable:
+    python3 UniversityCSP.py --case busy --html timetable.html
+--------------------------------------------------------------------
+
+Week 8 - Job Shop Scheduling (PL_08)
+Requirements:
+    Python 3.10+
+    No external libraries required.
+    Keep the instances folder next to the Python file.
+Run:
+    cd PL_08
+    python3 AI_2026_G02_55922_55921_55928_W08.py --case all --seed 7 --time-limit 1.5
+Alternative seed:
+    python3 AI_2026_G02_55922_55921_55928_W08.py --case all --seed 42 --time-limit 1.5
+Generate a Gantt chart:
+    python3 AI_2026_G02_55922_55921_55928_W08.py --case workshop6x6 --seed 7 --time-limit 1.5 --html schedule.html
+--------------------------------------------------------------------
 
 Week 10 - Customer Segments (PL_10)
 Run (keep the data folder next to Segments.py):
     cd PL_10
     python Segments.py
     python Segments.py --plot     (shows a plot of the clusters)
+--------------------------------------------------------------------
