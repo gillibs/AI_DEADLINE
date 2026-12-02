@@ -61,17 +61,18 @@ class TimeUp(Exception):
     pass
 
 
-def student_agent(board, player):
+def student_agent(board, player, *, win_length=None):
     size = len(board)
     opponent = "O" if player == "X" else "X"
 
     # 3 in a row on 3x3, 4 in a row on bigger boards
-    win_length = 3 if size == 3 else 4
+    if win_length is None:
+        win_length = 3 if size == 3 else 4
 
     directions = [(1, 0), (0, 1), (1, 1), (1, -1)]
     center = (size - 1) / 2
     time_limit = 1.0  # seconds per move
-    deadline = time.time() + time_limit
+    deadline = time.perf_counter() + time_limit
 
     def valid_moves():
         moves = [(i, j) for i in range(size) for j in range(size) if board[i][j] == " "]
@@ -128,7 +129,7 @@ def student_agent(board, player):
         return score
 
     def minimax(depth, maximizing, alpha, beta):
-        if time.time() > deadline:
+        if time.perf_counter() > deadline:
             raise TimeUp
 
         moves = valid_moves()
@@ -240,5 +241,5 @@ if __name__ == "__main__":
         moves = [(i, j) for i in range(len(board)) for j in range(len(board)) if board[i][j] == " "]
         return random.choice(moves)
 
-    result = play_game(student_agent, random_agent, display=True)
+    result = play_game(student_agent, random_agent, size=5, win_length=4, display=True)
     print("Result:", result)

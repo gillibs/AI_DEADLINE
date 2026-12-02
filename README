@@ -60,3 +60,16 @@ Run (keep the data folder next to Segments.py):
     python Segments.py
     python Segments.py --plot     (shows a plot of the clusters)
 --------------------------------------------------------------------
+Weekly reports and integration
+--------------------------------------------------------------------
+The existing reports for PL_02, PL_06, PL_07, PL_08 and PL_10 are in
+their respective folders. For PL_05 and PL_09, use the updated
+PL_05/report_week5.md and PL_09/report_week9.md as the source for the
+combined report. Report_PL05_PL09.docx is the earlier draft.
+PL_05/benchmark_attached_cases.py runs the four configurations from
+the supplied local test. The additional results and figures sit next
+to the weekly report in each folder.
+
+ChatGPT via Codex assisted with the added validation, analysis, report
+drafts and local PL_05 change. Review these materials and incorporate
+the group's full AI disclosure when preparing the final submission.
