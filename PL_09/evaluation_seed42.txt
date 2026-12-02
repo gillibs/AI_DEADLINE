@@ -1,0 +1,10 @@
+Training time: 0.7 s   validation MAE: 39,112 USD
+
+20 markets x 3 budgets (use --verbose for every run)
+      budget  valid avg houses    avg spent mean ROI %
+   1,000,000  20/20        8.2      985,510       2.75
+   3,000,000  20/20       20.2    2,981,930       3.33
+  10,000,000  20/20       65.3    9,983,235       2.42
+
+Valid runs: 60/60
+Mean ROI: 2.83 %  (this is the ranking metric)

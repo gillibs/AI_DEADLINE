@@ -1,0 +1,5 @@
+board_size,win_length,student_mark,wins,draws,losses,points
+3,3,X,20,0,0,60
+3,3,O,16,4,0,52
+5,4,X,10,0,0,30
+5,4,O,10,0,0,30

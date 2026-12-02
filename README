@@ -11,6 +11,12 @@ Run:
     python TSP.py
 --------------------------------------------------------------------
 
+Week 5 - Tic-Tac-Toe (PL_05)
+Run:
+    python PL_05/benchmark.py
+The benchmark runs the submitted agent as X and O on 3x3 and 5x5 boards.
+--------------------------------------------------------------------
+
 Week 6 - Maze Runner (PL_06)
 Run:
     cd PL_06
@@ -39,9 +45,31 @@ Generate a Gantt chart:
     python3 AI_2026_G02_55922_55921_55928_W08.py --case workshop6x6 --seed 7 --time-limit 1.5 --html schedule.html
 --------------------------------------------------------------------
 
+Week 9 - House Investor (PL_09)
+Install dependencies and run the local evaluation:
+    python -m pip install -r PL_09/requirements.txt
+    python PL_09/HouseAI.py --seed 42
+Compare linear regression, the submitted tree and a random forest:
+    python PL_09/benchmark.py
+Keep PL_09/data/houses_train.csv in the supplied directory.
+--------------------------------------------------------------------
+
 Week 10 - Customer Segments (PL_10)
 Run (keep the data folder next to Segments.py):
     cd PL_10
     python Segments.py
     python Segments.py --plot     (shows a plot of the clusters)
 --------------------------------------------------------------------
+Weekly reports and integration
+--------------------------------------------------------------------
+The existing reports for PL_02, PL_06, PL_07, PL_08 and PL_10 are in
+their respective folders. For PL_05 and PL_09, use the updated
+PL_05/report_week5.md and PL_09/report_week9.md as the source for the
+combined report. Report_PL05_PL09.docx is the earlier draft.
+PL_05/benchmark_attached_cases.py runs the four configurations from
+the supplied local test. The additional results and figures sit next
+to the weekly report in each folder.
+
+ChatGPT via Codex assisted with the added validation, analysis, report
+drafts and local PL_05 change. Review these materials and incorporate
+the group's full AI disclosure when preparing the final submission.
