@@ -1,5 +1,13 @@
+AI Weekly Challenges 2026/27 - Group G02
+Students: 55922, 55921, 55928
+
 Requirements:
     Python 3.10 or higher.
+    Packages (only needed for weeks 2, 9, 10 and 11):
+        pip install numpy pandas scikit-learn chess matplotlib
+
+    Week 5, 6, 7 and 8 use only the Python standard library.
+    matplotlib is only used to show the TSP plot in week 2.
 
 Before running each weekly challenge, return to the root
 directory of the repository (AI_DEADLINE).
@@ -9,6 +17,12 @@ Week 2 - Travelling Salesman Problem (PL_02)
 Run:
     cd PL_02
     python TSP.py
+--------------------------------------------------------------------
+
+Week 5 - Tic-Tac-Toe, Adversarial Search (PL_05)
+Run (student agent against a random agent):
+    cd PL_05
+    python TicTacToe.py
 --------------------------------------------------------------------
 
 Week 6 - Maze Runner (PL_06)
@@ -39,9 +53,34 @@ Generate a Gantt chart:
     python3 AI_2026_G02_55922_55921_55928_W08.py --case workshop6x6 --seed 7 --time-limit 1.5 --html schedule.html
 --------------------------------------------------------------------
 
+Week 9 - HouseAI, Regression and Investment (PL_09)
+Requirements:
+    numpy, pandas, scikit-learn
+    Keep the data folder (houses_train.csv) next to HouseAI.py.
+Run:
+    cd PL_09
+    python HouseAI.py --seed 42 --markets 20 --verbose
+Alternative seed:
+    python HouseAI.py --seed 7 --markets 20 --verbose
+--------------------------------------------------------------------
+
 Week 10 - Customer Segments (PL_10)
+Requirements:
+    numpy, pandas, scikit-learn
 Run (keep the data folder next to Segments.py):
     cd PL_10
     python Segments.py
-    python Segments.py --plot     (shows a plot of the clusters)
+--------------------------------------------------------------------
+
+Week 11 - ChessRL, Reinforcement Learning (PL_11)
+Requirements:
+    numpy, chess
+    The trained weights are already stored inside ChessRL.py.
+Run the self-check:
+    cd PL_11
+    python ChessRL.py check
+Benchmark against the random and material agents (depth 2):
+    python ChessRL.py benchmark --depth 2
+Train again from zero (overwrites the stored weights):
+    python ChessRL.py train --minutes 20
 --------------------------------------------------------------------
